@@ -8,8 +8,7 @@
         <span class="text-xl font-extrabold text-primary font-headline tracking-tight">POSTNOW</span>
       </div>
       <div class="flex items-center gap-4">
-        <router-link to="/login" class="text-sm font-bold text-on-surface hover:text-primary transition-colors">Sign In</router-link>
-        <router-link to="/login?tab=register" class="px-5 py-2.5 rounded-full bg-primary text-on-primary text-sm font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
+        <router-link to="/home" class="px-5 py-2.5 rounded-full bg-primary text-on-primary text-sm font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
           Try Free
         </router-link>
       </div>
@@ -21,13 +20,8 @@
       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
       
       <div class="max-w-4xl mx-auto text-center z-10">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container border border-surface-container-highest mb-8 animate-[fadeUp_0.5s_ease_both]">
-          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-          <span class="text-xs font-bold text-on-surface tracking-wide uppercase">The Poster Generator for Coffee Shops</span>
-        </div>
-        
-        <h1 class="font-headline text-5xl md:text-7xl font-black text-on-surface tracking-tight leading-[1.1] mb-6 animate-[fadeUp_0.7s_ease_both]">
-          Brew stunning social media posts in <span class="text-primary">seconds.</span>
+        <h1 class="font-headline text-5xl md:text-7xl font-black text-on-surface tracking-tight leading-[1.1] mb-6 animate-[fadeUp_0.5s_ease_both]">
+          You should <span class="text-primary">post now.</span>
         </h1>
         
         <p class="text-lg md:text-xl text-on-surface-variant font-medium max-w-2xl mx-auto mb-10 animate-[fadeUp_0.9s_ease_both]">
@@ -35,7 +29,7 @@
         </p>
         
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-[fadeUp_1.1s_ease_both]">
-          <router-link to="/login?tab=register" class="w-full sm:w-auto px-8 py-4 rounded-full bg-primary hover:bg-[#8B6B4A] text-white font-bold text-lg shadow-[0_8px_20px_rgba(119,88,56,0.2)] hover:shadow-[0_12px_28px_rgba(119,88,56,0.3)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+          <router-link to="/home" class="w-full sm:w-auto px-8 py-4 rounded-full bg-primary hover:bg-[#8B6B4A] text-white font-bold text-lg shadow-[0_8px_20px_rgba(119,88,56,0.2)] hover:shadow-[0_12px_28px_rgba(119,88,56,0.3)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
             Start Brewing Free
             <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
           </router-link>

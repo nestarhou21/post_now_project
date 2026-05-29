@@ -3,7 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 
 const routes = [
-  { path: '/',          component: () => import('../views/HomeView.vue') },
+  { path: '/',          component: () => import('../views/MarketingView.vue') },
   { path: '/home',      component: () => import('../views/HomeView.vue') },
   { path: '/login',     component: () => import('../views/LoginView.vue') },
   { path: '/onboarding',component: () => import('../views/OnboardingView.vue') },

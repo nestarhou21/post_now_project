@@ -15,7 +15,7 @@ GEMINI_IMAGE_URL = (
 )
 IMAGEN_URL = (
     "https://generativelanguage.googleapis.com/v1beta/models/"
-    "imagen-3.0-fast-generate-001:predict"
+    "imagen-4.0-fast-generate-001:predict"
 )
 
 _MOCK_SVG = (

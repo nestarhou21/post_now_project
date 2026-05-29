@@ -13,7 +13,7 @@ import httpx
 
 GEMINI_TEXT_URL = (
     "https://generativelanguage.googleapis.com/v1beta/models/"
-    "gemini-2.0-flash:generateContent"
+    "gemini-2.5-flash:generateContent"
 )
 
 _CAPTION_SYSTEM = """You are a bilingual social media manager for Cambodian coffee shops.

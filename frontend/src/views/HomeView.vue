@@ -46,7 +46,7 @@
             </div>
           </div>
 
-          <!-- Bot text reply (greeting / Q&A) -->
+          <!-- Bot text reply -->
           <div v-else-if="msg.role === 'bot'" class="flex gap-3 items-start">
             <img :src="botAvatar" class="w-8 h-8 rounded-full object-cover shrink-0 mt-0.5" />
             <div class="bg-[#1e1c18] border border-white/6 rounded-2xl rounded-tl-sm px-5 py-4 max-w-lg">
@@ -197,8 +197,6 @@ const chatEl       = ref(null)
 const promptEl     = ref(null)
 const fileInput    = ref(null)
 
-// ── Shop name extraction from chat ───────────────────────────────────────────
-
 const SHOP_NAME_PATTERNS = [
   /my (?:shop|café|cafe|coffee shop|store|restaurant) (?:is called|is named|is|called|named) ["']?([A-Za-z0-9 &'-]{2,30})["']?/i,
   /(?:shop|café|cafe|coffee shop) name[:\s]+["']?([A-Za-z0-9 &'-]{2,30})["']?/i,
@@ -217,8 +215,6 @@ function tryExtractShopName(text) {
   }
   return null
 }
-
-// ── Intent detection ──────────────────────────────────────────────────────────
 
 const GREETING_TRIGGERS = [
   'hi', 'hello', 'hey', 'hiya', 'sup', "what's up", 'good morning',
@@ -241,8 +237,6 @@ function detectIntent(text) {
   return 'generate'
 }
 
-// ── Greeting responses ────────────────────────────────────────────────────────
-
 const GREETINGS = [
   "Hey! I'm POSTNOW — your AI marketing assistant for Cambodian café promotions.\n\nTell me your promotion (e.g. <em>\"Buy 1 Get 1 Latte this weekend\"</em>) and I'll generate a professional poster with bilingual captions in English and Khmer. You can also upload a photo of your drink for a more personalised result. ☕",
   "Hello! I'm POSTNOW, built to help café owners in Cambodia create beautiful promotional content.\n\nJust describe your offer and I'll handle the poster design and captions. What promotion would you like to advertise today?",
@@ -251,8 +245,6 @@ const GREETINGS = [
   "Hello! I help café owners stand out on social media with AI-generated posters and captions.\n\nDescribe your promotion, upload a drink photo, or ask me a marketing question to get started.",
 ]
 let greetingIndex = 0
-
-// ── Coffee marketing Q&A ──────────────────────────────────────────────────────
 
 const COFFEE_QA = [
   {
@@ -328,15 +320,11 @@ function findQAAnswer(text) {
   return `Great question! Here are some quick café marketing tips:\n\n☕ Post consistently (4–5× per week)\n📍 Always tag your location\n🎁 Run a simple giveaway to grow fast\n⏰ Best posting times: 7–9 AM, 4–7 PM, and Friday evenings\n\nFeel free to ask me something more specific — or tell me your promotion and I'll generate a poster!`
 }
 
-// ── Simple markdown-ish formatter ─────────────────────────────────────────────
-
 function fmt(text) {
   return text
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.*?)\*/g, '<em>$1</em>')
 }
-
-// ── Main send handler ─────────────────────────────────────────────────────────
 
 function send() {
   if (!prompt.value.trim() || loading.value) return
@@ -344,14 +332,12 @@ function send() {
   const text  = prompt.value.trim()
   const photo = photoPreview.value
 
-  // Always try to extract shop name from what the user typed
   const detected = tryExtractShopName(text)
   if (detected) {
     shopName.value = detected
     showToast(`Shop name set to "${detected}"`)
   }
 
-  // If a photo is attached, always generate — user is uploading a drink
   const intent = photo ? 'generate' : detectIntent(text)
 
   messages.value.push({ role: 'user', text, photo })
@@ -379,16 +365,13 @@ function send() {
     return
   }
 
-  // Generate poster
   generatePoster(text)
 }
-
-// ── Poster generation ─────────────────────────────────────────────────────────
 
 const LOADING_STEPS = [
   'Analyzing your promotion…',
   'Crafting a creative concept…',
-  'Generating your poster with Gemini…',
+  'Generating your poster with Imagen 3…',
   'Writing bilingual captions…',
   'Almost done…',
 ]
@@ -440,8 +423,6 @@ async function generatePoster(text) {
     scrollToBottom()
   }
 }
-
-// ── Helpers ───────────────────────────────────────────────────────────────────
 
 function autoGrow(e) {
   const el = e.target
